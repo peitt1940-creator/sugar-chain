@@ -103,26 +103,35 @@ function load(){
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
 function progOf(e){
   const st=store[e.id];
-  return {act:(st&&st.maxAct)|0, total:e.total};
+  // 光是進去點兩下不算開始；筆記、解開的鎖或走過的幕才算
+  const started = !!st && ((st.maxAct|0)>0
+      || (st.notes && st.notes.length>0)
+      || Object.keys(st.solved||{}).length>0);
+  return {act:(st&&st.maxAct)|0, total:e.total, started:started};
+}
+function label(p){
+  if(!p.started) return '還沒開始';
+  if(p.act>=p.total-1) return '走完了';
+  if(p.act>0) return '走到第 '+(p.act+1)+' 幕，共 '+p.total+' 幕';
+  return '第 1 幕進行中，共 '+p.total+' 幕';
 }
 
 function paint(){
   $('cards').innerHTML='';
   ERAS.forEach(e=>{
     const p=progOf(e);
-    const pc=Math.round(p.act/(p.total-1)*100);
+    const pc = p.started ? Math.max(5, Math.round(p.act/(p.total-1)*100)) : 0;
     const c=document.createElement('div'); c.className='card';
     c.innerHTML=`<div class="top"><span class="n">${e.k}</span><h2>${e.name}</h2></div>
       <div class="yr">${e.yr}</div>
       <div class="d">${e.d}</div>
       <div class="foot">
         <div class="chips">${e.cards.map(x=>'<i>'+x+'</i>').join('')}</div>
-        <span class="prog${p.act>0?' on':''}">${
-          p.act>=p.total-1 ? '走完了' : (p.act>0 ? '走到第 '+(p.act+1)+' 幕，共 '+p.total+' 幕' : '還沒開始')}</span>
+        <span class="prog${p.started?' on':''}">${label(p)}</span>
       </div>
       <div class="bar"><i style="width:${pc}%"></i></div>`;
     c.onclick=ev=>{ if(ev.target.classList.contains('reset')) return; open(e); };
-    if(p.act>0){
+    if(p.started){
       const r=document.createElement('button'); r.className='reset'; r.textContent='從頭再來';
       r.onclick=ev=>{ ev.stopPropagation();
         if(!confirm('「'+e.name+'」的進度會整個清掉，確定？')) return;
