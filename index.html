@@ -3,729 +3,673 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>這支冰是怎麼來的</title>
+<title>時期二｜工場來了（1901–1945）</title>
 <style>
-:root{
-  --bg:#F4EFE4; --card:#FFFDF7; --ink:#2C2419; --soft:#7A6A55;
-  --line:#DCD2BE; --line2:#EFE8D9;
-  --main:#2E6FD9; --main-soft:#E9F0FC;
-  --ok:#2E7D5B; --ok-soft:#E6F2EC;
-  --stop:#B9463C; --stop-soft:#FBEDEB;
-  --warn:#9A6A1E; --warn-soft:#F8F0DE;
-  --r:12px;
-}
+:root{--bg:#241B13;--panel:#352820;--panel2:#433327;--ink:#F3E8D8;--soft:#B7A38C;
+ --line:#5A4836;--hot:#D9772E;--ok:#5FB58A;--info:#6FA8E0;--gold:#E3B261;--stop:#C2584C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;
-  font-size:17px; line-height:1.75; padding:14px; -webkit-text-size-adjust:100%;
-}
-.wrap{max-width:720px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
-h1{font-size:25px;margin:0 0 6px;letter-spacing:1px}
-h2{font-size:19px;margin:0 0 10px}
-p{margin:0 0 10px}
-.sub{color:var(--soft);font-size:14px;margin:0}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif;
+ font-size:16px;line-height:1.75;padding:12px;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto}
 .hide{display:none!important}
 
-/* 進度列 */
-.bar{display:flex;gap:5px;margin-bottom:12px}
-.bar i{flex:1;height:7px;border-radius:4px;background:var(--line2);border:1px solid var(--line)}
-.bar i.on{background:var(--ok);border-color:var(--ok)}
-.bar i.cur{background:var(--main);border-color:var(--main)}
-.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-bottom:10px}
+.era{display:flex;align-items:baseline;gap:10px}
+.era .n{color:var(--gold);font-size:13px;letter-spacing:3px}
+.era h1{font-size:21px;margin:0}
+.yrs{color:var(--soft);font-size:13px;margin-bottom:4px}
+.acts{display:flex;gap:4px;margin:10px 0 12px}
+.acts .a{flex:1;text-align:center;font-size:12px;color:#705B45;padding-bottom:6px;
+ border-bottom:3px solid #3C2E22;transition:all .3s}
+.acts .a.done{color:#9A8260;border-color:#8A6B3C}
+.acts .a.cur{color:var(--ink);font-weight:700;border-color:var(--hot)}
+.acts .a.can{cursor:pointer}
+.rev{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#3A3426;border:1px solid #6A5C3C;border-radius:11px;padding:9px 13px;margin-bottom:10px;
+ font-size:14px;color:#E3D5B2}
+.rev button{padding:7px 13px;font-size:13px;background:#5A4A2C;border-color:#7A6540;color:#F3E8D8}
 
-/* 按鈕 */
+/* 筆記 */
+.nbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#2E3B2E;border:1px solid #4C6150;border-radius:11px;padding:9px 13px;margin-bottom:10px;font-size:14px}
+.nbbar button{padding:7px 13px;font-size:13px;background:#3E5340;border-color:#5E7A62;color:#DCEBDD}
+.nb{background:#2A332A;border:1px solid #4C6150;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.nb h3{margin:0 0 8px;font-size:14px;color:#A9D0B2;letter-spacing:1px}
+.nb ol{margin:0;padding-left:20px}
+.nb li{margin:0 0 9px;font-size:15px;line-height:1.7}
+.nb li:last-child{margin-bottom:0}
+.nb .empty{color:#7E8F80;font-size:14px}
+
+.story{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+ padding:13px 15px;margin-bottom:10px;font-size:15px}
+.story b{color:var(--gold);font-weight:600}
+.stage{background:#120D09;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+
+.lock{background:#2B3B4C;border:1px solid #466378;border-radius:12px;padding:14px;margin-top:10px}
+.lock .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:2px}
+.lock .card{background:var(--gold);color:#241B13;border-radius:5px;padding:1px 9px;font-size:13px;font-weight:700}
+.lock .q{font-size:15px;margin-bottom:9px}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;font:inherit;padding:12px;border:1.5px solid #466378;border-radius:10px;
+ background:#1B2730;color:var(--ink);min-width:0}
+input[type=text]:focus{outline:none;border-color:var(--info)}
+.err{color:#F0A08C;font-size:14px;margin-top:8px;min-height:21px}
+.good{color:var(--ok)}
+
 button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);padding:12px 16px}
+ background:var(--panel2);color:var(--ink);padding:11px 16px}
 button:active{transform:translateY(1px)}
 button[disabled]{opacity:.45;cursor:not-allowed}
-.primary{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}
-.block{display:block;width:100%;margin-top:8px}
+.go{background:var(--hot);border-color:var(--hot);color:#241B13;font-weight:700}
+.block{display:block;width:100%;margin-top:10px}
 
-/* 選項：顏色一致、無編號 */
-.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.opt{text-align:left;padding:14px 16px;background:var(--card);border:1.5px solid var(--line);
-  border-radius:10px;line-height:1.6}
-.opt:hover{border-color:var(--main)}
-.locked .opt{opacity:.4;pointer-events:none}
+.spot{cursor:pointer}
+.spot .ring{fill:rgba(255,215,150,.1);stroke:rgba(255,206,140,.8);stroke-width:3}
+.spot.got .ring{fill:rgba(95,181,138,.14);stroke:rgba(95,181,138,.85)}
+.spot.need .ring{stroke:rgba(255,206,140,.5);stroke-dasharray:7 7}
+.spot .pin{fill:#FFD79A}.spot.got .pin{fill:#5FB58A}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+ padding:14px 16px;margin-top:10px;min-height:104px}
+.cap .t{font-size:13px;color:var(--gold);letter-spacing:1px;margin-bottom:3px}
+.cap.empty .c{color:#7A6650}
+.bar{display:flex;justify-content:space-between;margin-top:9px;font-size:13px;color:var(--soft)}
 
-/* 解鎖 */
-.lock{background:var(--main-soft);border:1px solid #C9DBF6;border-radius:10px;padding:14px;margin-top:12px}
-.lock .q{font-weight:600;margin-bottom:4px}
-.lock .h{color:var(--soft);font-size:13.5px;margin-bottom:10px}
-.row{display:flex;gap:8px}
-input[type=text]{flex:1;font:inherit;padding:12px;border:1.5px solid var(--line);
-  border-radius:10px;background:#fff;color:var(--ink);min-width:0}
-input[type=text]:focus{outline:none;border-color:var(--main)}
-.err{color:var(--stop);font-size:14px;margin-top:8px;min-height:20px}
+.sites{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.site{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;
+ background:var(--panel);border:1.5px solid var(--line);border-radius:11px;width:100%}
+.site .k{flex:0 0 26px;height:26px;border-radius:50%;background:#5A4836;color:var(--ink);
+ display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.site .d{font-size:14px;color:var(--soft);margin-top:2px}
+.site.pick{border-color:var(--gold);background:#4A3827}
+.site.pick .k{background:var(--gold);color:#241B13}
+.site.bad{opacity:.5}
 
-/* 史實 */
-.fact{background:var(--ok-soft);border:1px solid #C7E2D5;border-radius:10px;padding:16px;margin-top:4px}
-.fact p:last-child{margin-bottom:0}
-.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:2px 10px;font-size:13px;color:var(--soft);margin-bottom:8px}
+.zone{border:2.5px dashed #7A6244;border-radius:14px;background:#2E2318;padding:12px;margin-top:10px;min-height:92px}
+.zone .zt{font-size:13px;color:var(--gold);margin-bottom:8px}
+.zone .in{display:flex;gap:8px;flex-wrap:wrap;min-height:46px}
+.plots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plot{padding:11px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:15px}
+.plot.in{border-color:var(--gold);background:#4A3827;color:#F6E3BE}
 
-/* 死路 */
-.dead{background:var(--stop-soft);border:1px solid #EFCFCB}
-.cool{background:var(--warn-soft);border:1px solid #E8D3A8}
-.big{font-size:34px;font-weight:700;text-align:center;margin:8px 0}
+/* 農民的選擇 */
+.two{display:flex;gap:10px;margin-top:10px}
+.two .col{flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left}
+.two .col h4{margin:0 0 8px;font-size:16px}
+.two .col ul{margin:0;padding-left:17px}
+.two .col li{font-size:13.5px;color:var(--soft);margin-bottom:5px;line-height:1.55}
+.two .col.pick{border-color:var(--gold);background:#4A3827}
+.two .col:disabled{opacity:.42}
+.two .col.pick:disabled{opacity:1}
+.two .col.pick h4::after{content:'　你選的';font-size:12px;color:var(--gold);font-weight:400}
+.neutral{color:var(--soft);font-size:13.5px;margin-top:8px;min-height:21px}
+.outs{margin-top:10px}
+.outs p{background:var(--panel);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;
+ padding:11px 14px;margin:0 0 8px;font-size:14.5px;opacity:0;transform:translateY(8px);transition:all .5s}
+.outs p.in{opacity:1;transform:none}
 
-/* 重排 */
-.slots{display:flex;flex-direction:column;gap:7px;margin:12px 0}
-.slot{display:flex;align-items:stretch;gap:8px;min-height:50px}
-.slot .no{flex:0 0 32px;display:flex;align-items:center;justify-content:center;
-  background:var(--line2);border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--soft)}
-.slot .drop{flex:1;border:1.5px dashed var(--line);border-radius:8px;background:#FFFDF7;
-  display:flex;align-items:center;padding:8px 12px;font-size:15px;line-height:1.45;color:var(--soft)}
-.slot .drop.full{border-style:solid;border-color:var(--main);color:var(--ink);background:var(--main-soft)}
-.slot.sel .drop{border-color:var(--main);background:var(--main-soft)}
-.pool{display:flex;flex-direction:column;gap:7px;margin-top:10px}
-.pc{text-align:left;padding:11px 13px;font-size:15px;line-height:1.45}
-.pc.sel{border-color:var(--main);background:var(--main-soft);font-weight:600}
-.pc.used{display:none}
+/* 紙條排序 */
+.slots{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.slot{display:flex;gap:9px;align-items:stretch;min-height:56px}
+.slot .no{flex:0 0 30px;display:flex;align-items:center;justify-content:center;background:#3C2E22;
+ border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--soft)}
+.slot .dz{flex:1;border:1.5px dashed var(--line);border-radius:9px;background:#2B2118;
+ display:flex;align-items:center;padding:9px 13px;font-size:14.5px;color:var(--soft);cursor:pointer}
+.slot .dz.full{border-style:solid;border-color:var(--gold);color:var(--ink);background:#3F3123}
+.pool{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.slip{text-align:left;padding:12px 14px;font-size:14.5px;line-height:1.5}
+.slip.sel{border-color:var(--gold);background:#4A3827}
+.whenrow{display:flex;justify-content:space-between;font-size:13px;color:var(--gold);margin-top:3px}
 
-/* 結果 */
-.kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding:7px 0;font-size:15px}
-.kv:last-child{border-bottom:0}
-.foot{text-align:center;color:var(--soft);font-size:12.5px;margin:18px 0 4px}
-.tlink{background:none;border:0;color:var(--soft);font-size:12.5px;text-decoration:underline;padding:4px}
+.sub{color:var(--soft);font-size:13.5px;margin:8px 2px 0}
+.foot{text-align:center;color:#6B5942;font-size:12px;margin:18px 0 6px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- 封面 -->
-<section id="v-start">
-  <div class="card">
-    <h1>這支冰是怎麼來的</h1>
-    <p class="sub">橋頭糖廠 ｜ 往回追八步</p>
-    <div style="height:14px"></div>
-    <p>每一關都要先去教室裡找線索卡。找到卡，才按得下選項。</p>
-    <p>選錯不扣分，但要多讀一段才回得來。</p>
-    <div class="lock">
-      <div class="q">老師給的開始碼</div>
-      <div class="h">全班一起輸入，一起開始。</div>
-      <div class="row">
-        <input type="text" id="gate" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入後按開始">
-        <button class="primary" id="gateBtn">開始</button>
-      </div>
-      <div class="err" id="gateErr"></div>
+<div class="era"><span class="n">時期二</span><h1>工場來了</h1></div>
+<div class="yrs">一九〇一　－　一九四五</div>
+<div class="acts" id="tabs"></div>
+<div class="rev hide" id="rev"><span id="revTxt"></span><button id="revBack">回到最新</button></div>
+<div class="nbbar"><span id="nbCount">筆記還是空的</span><button id="nbBtn">打開筆記</button></div>
+<div class="nb hide" id="nb"><h3>我查到的</h3><div id="nbBody"></div></div>
+
+<!-- 幕零 起因 -->
+<section id="act0" class="hide">
+  <div class="story">一九〇一年。臺灣剛被日本拿去六年。<b>有人開始打算在這裡蓋糖廠</b>，原因不在臺灣，在日本。</div>
+  <div class="stage"><svg id="whyArt" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="cap empty" id="cap0"><div class="t">　</div><div class="c">畫面上有三個地方可以點。</div></div>
+  <div class="bar"><span id="f0"></span><span id="h0"></span></div>
+  <button class="go block" id="n0" disabled>那要蓋在哪裡</button>
+</section>
+
+<!-- 幕一 勘查 -->
+<section id="act1" class="hide">
+  <div class="story">一九〇一年二月。你跟著技術人員來看地。<b>一座每天要吃掉數百公噸甘蔗的工場</b>，三個地方都有人推薦。</div>
+  <div class="stage"><svg id="mapArt" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="lock" id="lk1">
+    <div class="hd">先去找線索卡 <span class="card">S03</span></div>
+    <div class="q">卡上寫，橋仔頭是因為什麼「之便」才選在這裡？</div>
+    <div class="row"><input type="text" id="c1" autocomplete="off" spellcheck="false" placeholder="兩個字">
+      <button class="go" id="b1">對照</button></div>
+    <div class="err" id="e1"></div>
+  </div>
+  <div id="sites" class="sites hide"></div>
+  <div class="sub hide" id="s1hint">三個地方的水，條件不一樣。自己判斷哪一個撐得起一座每天要用大量水的工場。</div>
+  <div class="err" id="e1b"></div>
+</section>
+
+<!-- 幕二 落成 -->
+<section id="act2" class="hide">
+  <div class="story">一九〇二年。工場開工了。<b>臺灣第一座用機器製糖的地方</b>。走進去看看。</div>
+  <div class="stage"><svg id="facArt" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="cap empty" id="cap2"><div class="t">　</div><div class="c">廠區裡有五個地方可以點。有一個要先去找卡片。</div></div>
+  <div class="bar"><span id="f2"></span><span id="h2"></span></div>
+  <div class="lock hide" id="lk2">
+    <div class="hd">這個要先找 <span class="card">S04</span></div>
+    <div class="q">卡上寫，立下那尊聖觀音像的社長姓什麼？</div>
+    <div class="row"><input type="text" id="c2" autocomplete="off" spellcheck="false" placeholder="兩個字">
+      <button class="go" id="b2">對照</button></div>
+    <div class="err" id="e2"></div>
+  </div>
+  <button class="go block" id="n2" disabled>工場要吃這麼多甘蔗，從哪來</button>
+</section>
+
+<!-- 幕三 劃地 -->
+<section id="act3" class="hide">
+  <div class="story">一九〇五年。總督府公布〈製糖場取締規則〉，<b>新式工場要全數收購區域內的甘蔗，區域內的蔗農也只能賣給這一家</b>。先把區劃出來。</div>
+  <div class="stage"><svg id="zoneArt" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="lock" id="lk3">
+    <div class="hd">先去找線索卡 <span class="card">S11</span></div>
+    <div class="q">卡上寫，一九二六年全臺蔗農大約幾萬戶？</div>
+    <div class="row"><input type="text" id="c3" autocomplete="off" spellcheck="false" placeholder="只填數字">
+      <button class="go" id="b3">對照</button></div>
+    <div class="err" id="e3"></div>
+  </div>
+  <div id="zwrap" class="hide">
+    <div class="zone"><div class="zt">橋頭糖廠　原料採取區域</div><div class="in" id="zin"></div></div>
+    <div class="sub" id="zsub">S11 上寫了哪幾個地方屬於這一區。點下面的田放進去，點框裡的田拿回來。</div>
+    <div class="plots" id="plots"></div>
+    <div class="err" id="e3b"></div>
+    <button class="go block" id="b3b" disabled>就這樣劃</button>
+  </div>
+  <!-- 農民的選擇 -->
+  <div id="farm" class="hide">
+    <div class="story" style="margin-top:14px">區劃好了。現在換個位置：<b>你是住在楠梓、有兩甲地的農民</b>。今年要種什麼？</div>
+    <div class="two" id="farmCols"></div>
+    <div class="neutral" id="e3c"></div>
+    <div class="outs hide" id="farmOut"></div>
+    <button class="go block hide" id="n3">我有個地方想不通</button>
+  </div>
+</section>
+
+<!-- 幕四 對時間 -->
+<section id="act4" class="hide">
+  <div class="story">課本上常說，<b>新渡戶稻造是臺灣糖業之父</b>。這三件事，哪一件先發生？</div>
+  <div class="sub" style="margin-top:0">紙條上沒寫日期。想不起來就打開上面的筆記。</div>
+  <div class="slots" id="tslots"></div>
+  <div style="border-top:1px solid #3C2E22;padding-top:10px;margin-top:10px">
+    <div class="sub" style="margin:0 0 8px">還沒放的</div>
+    <div class="pool" id="tpool"></div>
+  </div>
+  <div class="err" id="e4"></div>
+  <button class="go block" id="b4" disabled>就是這個順序</button>
+  <div id="reveal" class="hide">
+    <div class="story" style="margin-top:12px">
+      <p style="margin:0 0 9px">橋仔頭<b>二月</b>動工，意見書<b>九月</b>才提出，獎勵規則<b>隔年六月</b>才頒布。</p>
+      <p style="margin:0">工場先動工了七個月，報告才寫出來。</p>
     </div>
+    <button class="go block" id="n4">走完這個時期</button>
   </div>
 </section>
 
-<!-- 序幕 -->
-<section id="v-pro" class="hide">
-  <div class="card" id="proCard"></div>
-</section>
-
-<!-- 關卡 -->
-<section id="v-stage" class="hide">
-  <div class="bar" id="bar"></div>
-  <div class="meta"><span id="mLeft"></span><span id="mRight"></span></div>
-  <div class="card">
-    <div class="tag" id="sTag"></div>
-    <h2 id="sQ"></h2>
-    <div class="lock" id="sLock">
-      <div class="q" id="sCodeQ"></div>
-      <div class="h" id="sCodeH"></div>
-      <div class="row">
-        <input type="text" id="sCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入卡片上的答案">
-        <button class="primary" id="sCodeBtn">解鎖</button>
-      </div>
-      <div class="err" id="sCodeErr"></div>
-    </div>
-    <div class="opts locked" id="sOpts"></div>
+<!-- 幕五 收束 -->
+<section id="act5" class="hide">
+  <div class="story" style="font-size:16px;line-height:1.9">
+    <p style="margin:0 0 10px">日本要省下買糖的錢，於是在臺灣蓋工場。工場要水，所以選在溪邊。工場一天吃 <b>660 公噸</b>甘蔗，所以要鐵道、要原料區。</p>
+    <p style="margin:0 0 10px">原料區一劃，附近的田就跟這間工廠綁在一起。到一九四五年，四大製糖會社在臺灣有 <b>42 座</b>新式糖廠；一九二六年全臺蔗農約 <b>12 萬戶</b>，佔全臺農家三成。</p>
+    <p style="margin:0">你剛才劃進去的那三塊田，現在是楠梓、後勁、土庫。</p>
   </div>
-</section>
-
-<!-- 答對 -->
-<section id="v-fact" class="hide">
-  <div class="bar" id="bar2"></div>
-  <div class="card">
-    <div class="tag" id="fTag"></div>
-    <h2 id="fH">對了</h2>
-    <div class="fact" id="fBody"></div>
-    <p style="margin-top:16px" id="fNext"></p>
-    <button class="primary block" id="fBtn">往下一步</button>
+  <div class="nb" style="margin-top:12px"><h3>這個時期你查到的</h3><div id="nbFinal"></div></div>
+  <div class="story" style="background:#2E3B2E;border-color:#4C6150;margin-top:10px">
+    用到三張卡：<b>S03</b> 選址與動工日期、<b>S04</b> 工場開工、<b>S11</b> 原料區與蔗農戶數。
   </div>
+  <button class="go block" id="again">再走一次</button>
 </section>
 
-<!-- 死路 -->
-<section id="v-dead" class="hide">
-  <div class="card dead">
-    <div class="tag">這條走不通</div>
-    <h2>先把這段看完</h2>
-    <div id="dBody"></div>
-    <div style="margin-top:14px">
-      <div style="font-weight:600;margin-bottom:6px" id="dQ"></div>
-      <div class="opts" id="dOpts"></div>
-    </div>
-    <div class="err" id="dErr"></div>
-  </div>
-</section>
-
-<!-- 冷卻 -->
-<section id="v-cool" class="hide">
-  <div class="card cool">
-    <div class="tag">等一下再試</div>
-    <div class="big" id="cNum">20</div>
-    <div id="cBody"></div>
-    <button class="primary block" id="cBtn" disabled>回到題目</button>
-  </div>
-</section>
-
-<!-- 重排 -->
-<section id="v-order" class="hide">
-  <div class="card">
-    <h2>把這九件事排回正序</h2>
-    <p class="sub">剛才走過的八步，加上最後一把甘蔗，一共九件事。從最早的開始放。點一張卡，再點要放的格子；放錯了點格子就能拿回來。</p>
-    <div class="slots" id="slots"></div>
-    <div style="border-top:1px solid var(--line2);padding-top:12px">
-      <p class="sub" style="margin-bottom:8px">還沒放的</p>
-      <div class="pool" id="pool"></div>
-    </div>
-    <div class="err" id="oErr"></div>
-    <button class="primary block" id="oBtn" disabled>確認順序</button>
-  </div>
-</section>
-
-<!-- 結局 -->
-<section id="v-end" class="hide">
-  <div class="card">
-    <h1>走回來了</h1>
-    <div class="fact" id="eBody" style="margin-top:12px"></div>
-    <h2 style="margin-top:20px">你的紀錄</h2>
-    <div id="eStats"></div>
-    <button class="primary block" id="eBtn">產生成果圖</button>
-    <a class="opt primary block" id="eDl" style="text-align:center;text-decoration:none" download>存成圖片</a>
-    <p class="sub" style="margin-top:10px" id="eTip">按一下產生，再按一下存檔。存好交給老師。</p>
-  </div>
-</section>
-
-<div class="foot"><span id="foot"></span>　<button class="tlink" id="tBtn">老師</button></div>
+<div class="foot" id="foot"></div>
 </div>
 
 <script>
-/* 這支冰是怎麼來的｜關卡資料 v1
-   解鎖碼來源卡 ≠ 答案來源卡，避免解鎖時就洩題。12 張卡全部用到。 */
-const PROLOGUE = {
-  title: '桌上有一支台糖冰棒',
-  body: [
-    '橋頭糖廠的冰，很多人吃過。紅豆、米糕、花生，一支二十幾塊。',
-    '糖廠早就不製糖了。製糖的機器停在原地，變成展示品。',
-    '可是冰還在賣。',
-    '這支冰為什麼是糖廠在賣？往回追八步，就會走到 1901 年。'
-  ],
-  cta: '開始往回追'
+/* 時期二 v3：六幕。筆記條目一律寫成因果句，不是年表條列。 */
+const ACTS=['起因','勘查','落成','劃地','對時間','收束'];
+
+/* 幕零：為什麼會有人來橋仔頭看地 */
+const WHY_SPOTS=[
+ {id:'cost',x:600,y:214,r:98,
+  t:'三千萬圓',
+  c:'日本自己種不出夠用的糖，每年要花三千萬圓向外國買。一九〇一年，民政長官後藤新平在日本帝國議會說：獎勵糖業，全國就可以免掉這三千萬圓的砂糖輸入，目標是自給自足。'},
+ {id:'tw',x:300,y:430,r:92,
+  t:'剛拿到手的臺灣',
+  c:'一八九五年臺灣成為日本的殖民地。這裡天氣熱、雨水多，清代就在做糖，只是用的是糖廍那一套。對總督府來說，糖業的收入還能幫忙讓臺灣的財政自己站起來。'},
+ {id:'plan',x:930,y:430,r:92,
+  t:'一份報告',
+  c:'一九〇一年九月，新渡戶稻造提出《臺灣糖業改良意見書》，主張改良甘蔗品種、也要蓋現代化的大工廠。一九〇二年六月總督府頒布〈糖業獎勵規則〉，同月成立臨時臺灣糖務局。'}
+];
+
+/* 幕二：工場落成，五個可點的地方 */
+const FAC_SPOTS=[
+ {id:'chim',x:300,y:214,r:80,lock:null,t:'煙囪',
+  c:'一九〇二年開始冒煙。這一帶以前沒有這麼高的東西。'},
+ {id:'mill',x:470,y:386,r:74,lock:null,t:'壓榨機',
+  c:'橋仔頭第一工場每天可以壓榨 660 公噸甘蔗。糖廍一天做的量，連這個的零頭都不到。'},
+ {id:'rail',x:660,y:492,r:74,lock:null,t:'鐵道',
+  c:'軌道鋪進工場。660 公噸的甘蔗要是靠牛車，一天到不了。'},
+ {id:'sign',x:148,y:438,r:66,lock:null,t:'牆上的告示',
+  c:'一九〇二年六月十四日頒布〈糖業獎勵規則〉，六月十七日成立臨時臺灣糖務局。申請設立新式製糖工場獲准的人，可以取得一塊專屬的原料區。'},
+ {id:'kwan',x:905,y:300,r:74,lock:'S04',t:'一尊黑色的像',
+  c:'聖觀音像，社長鈴木藤三郎立的。開工初期事故頻傳，立它來安工人的心。銅像本來鍍鉑金，為了防竊漆成黑色，後來被叫做黑銅聖觀音。'}
+];
+
+/* 幕三之二：站在農民的位置 */
+const FARM=[
+ {k:'cane',n:'種甘蔗',
+  pts:['糖廠事先公布價格，區域內的甘蔗全部收購','只能賣給橋頭糖廠，不准運出區外賣','收成的時候糖廠的小火車會來載']},
+ {k:'rice',n:'種稻米',
+  pts:['買主很多，可以比價錢','價格看那一年的收成，好壞自己扛','要自己想辦法運出去賣']}
+];
+const FARM_OUT=[
+ '一九〇五到一九三五年，臺灣甘蔗產量平均每年成長 8.5%。很多人選了種甘蔗。',
+ '也有人後悔。那個年代留下一句話：「第一憨，種甘蔗乎會社磅。」',
+ '制度沒有強迫誰一定要種甘蔗，農民可以選擇改種別的。',
+ '戰後農民紛紛改種稻米，糖產量掉下來。台糖從一九四六年開始實施分糖制度，蔗農把甘蔗送去壓榨後可以分到一定數量的糖，自己決定什麼時候賣。'
+];
+
+/* 幕四：三張紙條，排先後 */
+const SLIPS=[
+ {id:'build', t:'橋仔頭製糖所開始動工',           when:'一九〇一年二月十五日', ord:0},
+ {id:'paper', t:'新渡戶稻造提出《糖業改良意見書》', when:'一九〇一年九月',       ord:1},
+ {id:'rule',  t:'總督府頒布〈糖業獎勵規則〉',       when:'一九〇二年六月',       ord:2}
+];
+
+/* 筆記：每完成一幕加一條，全部都是因果句 */
+const NOTES={
+ why :'日本每年要花三千萬圓向外國買糖，想自己供應得上，就把腦筋動到剛拿到手的臺灣。',
+ site:'製糖一天要用掉大量的水。橋仔頭緊鄰後勁溪，一九〇一年二月十五日在這裡動工。',
+ open:'一九〇二年開工，是臺灣第一座用機器製糖的工場。同年總督府頒布糖業獎勵規則、成立臨時臺灣糖務局。',
+ zone:'一九〇五年劃出原料採取區域。區域內的甘蔗只能賣給指定的那一家糖廠，糖廠則要全數收購。',
+ farm:'甘蔗有保證收購，但只有一個買主；稻米買主多，價格自己扛。要不要種甘蔗，農民仍然可以自己決定。',
+ time:'橋仔頭二月動工，意見書九月才提出。一座工場的出現，不是一份報告造成的。'
 };
 
-const STAGES = [
-  {
-    n: 1, codeCard: 'S07', code: '20',
-    codeQ: '找到 S07。卡上寫，學童午餐後一起從口袋掏出幾顆？',
-    codeHint: '填阿拉伯數字。',
-    q: '糖廠福利社賣過一種叫「健素」的東西，學童午餐後要吃二十顆。它是用什麼做的？',
-    opts: [
-      '製糖剩下的糖蜜，拿去培養酵母菌再壓成片',
-      '甘蔗渣曬乾磨成的粉',
-      '從國外進口的維他命原料'
-    ],
-    ans: 0, useCard: 'S07',
-    fact: [
-      '糖廠用製糖剩餘的糖蜜培養酵母菌，壓製成營養酵母片，也就是健素。最初只在糖廠福利社賣。',
-      '糖廠賣的冰也是同一個道理：冰棒的主要原料就是糖水，自家產糖，成本最低。',
-      '所以福利社裡的東西，幾乎都是製糖順手做出來的。'
-    ],
-    deadQ: '健素是用製糖剩下的什麼做出來的？',
-    deadOpts: ['糖蜜', '甘蔗葉', '石灰'],
-    deadAns: 0,
-    next: '這些東西只有糖廠福利社買得到。為什麼？'
-  },
-  {
-    n: 2, codeCard: 'S06', code: '22',
-    codeQ: '找到 S06。有眷屬的員工，每三個月配糖幾公斤？',
-    codeHint: '填阿拉伯數字。',
-    q: '糖廠員工在福利社買東西，錢是怎麼付的？',
-    opts: [
-      '當場付現金',
-      '先記帳，月底從薪水裡扣',
-      '拿配到的糖去換'
-    ],
-    ans: 1, useCard: 'S06',
-    fact: [
-      '福利社記帳、月底扣薪。廠區自成一個社區，有醫護室、游泳池、助產士，員工住日式宿舍。',
-      '有眷屬的每三個月配糖 22 公斤，單身的 10 公斤。大林糖廠子弟說：「別人是稀飯拌醬油，糖廠子弟是稀飯拌糖。」',
-      '這些是員工福利，只給廠內的人。外面的人買不到——冰也一樣。台糖一直到 1992 年才正式辦營業登記，冰品才對外賣。'
-    ],
-    deadQ: '員工在福利社買東西，什麼時候付錢？',
-    deadOpts: ['當場付現金', '月底從薪水裡扣', '完全不用付'],
-    deadAns: 1,
-    next: '糖廠旁邊的小孩，可不是只有羨慕而已。'
-  },
-  {
-    n: 3, codeCard: 'S08', code: '尖兵',
-    codeQ: '找到 S08。偷甘蔗的小孩分成三種部隊，負責探路的那一種叫什麼？',
-    codeHint: '兩個字。',
-    q: '學童常去扒小火車上的白甘蔗。糖廠為了安全去跟學校抗議，學校後來怎麼處理？',
-    opts: [
-      '派老師輪流到鐵軌旁站崗',
-      '要求糖廠把小火車開快一點',
-      '隔天升旗典禮，訓導主任在司令臺上廣播'
-    ],
-    ans: 2, useCard: 'S09',
-    fact: [
-      '「各位同學，不可以去偷吃小火車上的甘蔗。」這句廣播成了那個年代的校園記憶。',
-      'S08 和 S09 講的是同一件事：一邊是小孩分工成尖兵、欺敵、快速打擊部隊，跟台糖駐衛警鬥智；一邊是糖廠抗議、學校宣導。',
-      '同一件事，從兩個位置看，長得不一樣。'
-    ],
-    deadQ: '「不可以去偷吃小火車上的甘蔗」這句話，是誰在哪裡說的？',
-    deadOpts: ['訓導主任在升旗典禮的司令臺上', '駐衛警在鐵軌旁邊', '火車司機用擴音器'],
-    deadAns: 0,
-    next: '那台被扒的小火車，本來要把甘蔗送去哪裡？'
-  },
-  {
-    n: 4, codeCard: 'S05', code: '76.2',
-    codeQ: '找到 S05。糖鐵的軌距是幾公分？',
-    codeHint: '填數字，小數點用半形點。',
-    q: '旗山糖廠的司機每天凌晨兩點起床、三點半摸黑出發。為什麼要這麼早？',
-    opts: [
-      '白天鐵軌太燙，車子走不動',
-      '要配合船班，把糖趕在時間內運到碼頭',
-      '凌晨比較不會遇到偷甘蔗的小孩'
-    ],
-    ans: 1, useCard: 'S10',
-    fact: [
-      '糖要外銷，得趕上船班。司機 1960 年考到證照，一開就是 30 年。',
-      '五分車的軌距 76.2 公分，剛好是標準軌 143.5 公分的一半，所以叫五分車。橋頭糖廠轄區的路線長達 63.2 公里。',
-      '冬春製糖期載甘蔗，其餘月份不載。部分路線也載人，曾經是中南部學生上學的交通工具。'
-    ],
-    deadQ: '司機凌晨就出發，是為了趕上什麼？',
-    deadOpts: ['船班', '學生上學的時間', '機器開機的時間'],
-    deadAns: 0,
-    next: '這麼趕著送上船，到底賣出去多少？'
-  },
-  {
-    n: 5, codeCard: 'S12', code: '1999',
-    codeQ: '找到 S12。橋頭糖廠壓榨最後一把甘蔗是哪一年？',
-    codeHint: '填四位數年份。',
-    q: '1950 年代，糖的外銷大約占臺灣出口總額多少？',
-    opts: ['大約一成', '大約五成', '大約八成'],
-    ans: 2, useCard: 'S12',
-    fact: [
-      '八成。那幾年臺灣賣到國外的東西，每十樣裡有八樣是糖。',
-      '1950 年韓戰爆發，全球糖價飆升，原本的出口大國古巴供應減少，臺灣的糖趁勢賣了出去，出口規模一度排到世界第二。',
-      '賺回來的外幣拿去買機器和原料。糖的盈餘後來撐起了台電、台肥和紡織業——今天的工業，起點有一部分在甘蔗田。'
-    ],
-    deadQ: '那幾年臺灣賣到國外的東西，每十樣裡大約有幾樣是糖？',
-    deadOpts: ['八樣', '五樣', '一樣'],
-    deadAns: 0,
-    next: '八成的糖，要種多少甘蔗才夠？'
-  },
-  {
-    n: 6, codeCard: 'S11', code: '12',
-    codeQ: '找到 S11。1926 年全臺蔗農大約幾萬戶？',
-    codeHint: '填阿拉伯數字（只要數字，不用寫「萬戶」）。',
-    q: '楠梓的蔗農種出甘蔗之後，可以賣給誰？',
-    opts: [
-      '誰出的價錢高就賣給誰',
-      '臺灣任何一家糖廠都可以賣',
-      '只能賣給橋頭糖廠'
-    ],
-    ans: 2, useCard: 'S11 ＋ S03',
-    fact: [
-      '1905 年開始實施「原料採取區域制度」：區域裡的蔗農必須把甘蔗賣給指定的那一家糖廠。楠梓、後勁、土庫都在橋頭糖廠的原料區裡。',
-      '1926 年全臺甘蔗耕地 13 萬甲，蔗農約 12 萬戶，占全臺農家三成。當時的說法是「無糖不興」。',
-      '你現在上學的這一帶，以前是甘蔗田。'
-    ],
-    deadQ: '原料採取區域制度規定，區域裡的蔗農要把甘蔗賣給誰？',
-    deadOpts: ['指定的那一家糖廠', '出價最高的糖廠', '政府指定的商人'],
-    deadAns: 0,
-    next: '這套制度是跟著誰一起來的？'
-  },
-  {
-    n: 7, codeCard: 'S04', code: '鈴木',
-    codeQ: '找到 S04。立下聖觀音像的那位社長姓什麼？',
-    codeHint: '兩個字。',
-    q: '橋仔頭第一製糖工場 1901 年動工、1902 年開工。當初為什麼選在這個地方？',
-    opts: [
-      '因為「用水之便」',
-      '因為離高雄港最近',
-      '因為這裡的土地最便宜'
-    ],
-    ans: 0, useCard: 'S03',
-    fact: [
-      '用水之便。製糖要大量的水，選址先看水。',
-      '動工和開工是兩件事：1901 年開始蓋，1902 年才開始製糖。',
-      '開工初期事故頻傳，社長鈴木藤三郎立了一尊聖觀音像面向工場。銅像原本鍍鉑金，為了防竊漆成黑色，被叫做「黑銅聖觀音」。'
-    ],
-    deadQ: '當初選在橋仔頭，先看的是什麼條件？',
-    deadOpts: ['水', '土地價錢', '離港口的距離'],
-    deadAns: 0,
-    next: '在機器來之前，糖是怎麼做出來的？'
-  },
-  {
-    n: 8, codeCard: 'S01', code: '孔明鼎',
-    codeQ: '找到 S01。糖廍裡熬糖用的那口大鐵鍋叫什麼？',
-    codeHint: '三個字。',
-    q: '甘蔗製糖有五個步驟：壓榨、清淨、蒸發、結晶、分蜜。糖廍做出來的糖是黑的，因為少掉了哪一步？',
-    opts: ['壓榨', '清淨', '分蜜'],
-    ans: 1, useCard: 'S02',
-    fact: [
-      '清淨。這一步要加熱、加石灰讓雜質沉澱，再把濾泥排掉。糖廍沒有石灰也沒有沉澱槽，熬糖師傅再厲害也做不出澄清的汁。',
-      '糖廍靠牛拉石車壓出甘蔗汁，用孔明鼎熬糖，起鍋的時機憑師傅的經驗判斷，口耳相傳，沒有文字紀錄。',
-      '1902 年那座工場帶來的，就是糖廍少掉的那些設備。'
-    ],
-    deadQ: '清淨這一步，要加入什麼讓雜質沉澱？',
-    deadOpts: ['石灰', '食鹽', '糖蜜'],
-    deadAns: 0,
-    next: '八步走完了。現在把它正過來。'
-  }
-];
 
-/* 結局：把九件事排回正序 */
-const ORDER = [
-  '糖廍用牛拉石車壓甘蔗，少掉清淨那一步，做出來的糖是黑的',
-  '1901 年動工、1902 年開工，橋仔頭因「用水之便」蓋起第一座機械式糖廠',
-  '1905 年起實施原料採取區域制度，楠梓的甘蔗只能賣給橋頭糖廠',
-  '五分車在蔗田之間穿梭，把甘蔗載進工場',
-  '司機凌晨兩點起床，趕在船班之前把糖運到碼頭',
-  '1950 年代，糖的外銷占臺灣出口總額八成',
-  '糖廠自成一個社區，福利社記帳、月底扣薪',
-  '福利社賣健素，學童午餐後一起吃二十顆',
-  '1999 年 2 月 28 日，壓榨最後一把甘蔗'
-];
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const norm=s=>String(s||'').replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+  .replace(/\s+/g,'').replace(/[，。、,]/g,'').trim().toLowerCase();
 
-const EPILOGUE = [
-  '製糖停了，福利社沒停。',
-  '你手上那支冰，是一間工廠留下來的最後一樣東西。',
-  '它便宜、用料實在，因為一開始就不是要賣給你的——是做給廠裡的人吃的。'
-];
+let act=0, maxAct=0, reviewing=false;
+const solved={}, seen0={}, seen2={};
+let chosenSite=null, inZone=[], farmPick=null, slotData=[null,null,null], selSlip=null;
+const notes=[];
 
-
-/* ========== 設定（老師可改） ========== */
-const GATE_CODE   = 'go';   // 每節課的開始碼
-const TEACHER_PW  = '8557'; // 老師清除進度用
-const COOL_SEC    = 20;     // 連錯兩次的冷卻秒數
-const VERSION     = 'v1';
-const SKEY        = 'sugarchain_' + VERSION;
-
-/* ========== 狀態 ========== */
-let S = null;
-const $ = id => document.getElementById(id);
-const norm = s => String(s||'')
-  .replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0)-0xFEE0))
-  .replace(/．/g,'.')
-  .replace(/\s+/g,'')
-  .replace(/[，。、,]/g,'')
-  .trim().toLowerCase();
-
-function fresh(){
-  return { gate:false, pro:false, i:0, miss:0, cool:0,
-           log:STAGES.map(()=>({try:0,ms:0})), t0:0,
-           ord:null, ordTry:0, done:false, dev:devCode() };
+function addNote(k){ if(!notes.includes(k)){ notes.push(k); paintNB(); } }
+function paintNB(){
+  $('nbCount').textContent = notes.length ? `筆記裡有 ${notes.length} 條` : '筆記還是空的';
+  const html = notes.length
+    ? '<ol>'+notes.map(k=>`<li>${NOTES[k]}</li>`).join('')+'</ol>'
+    : '<div class="empty">走過一幕就會加一條進來。</div>';
+  $('nbBody').innerHTML=html;
+  if($('nbFinal')) $('nbFinal').innerHTML=html;
 }
-function devCode(){
-  const p=['甲','乙','丙','丁','戊','己','庚','辛'];
-  return p[Math.floor(Math.random()*p.length)] + (10+Math.floor(Math.random()*90));
-}
-function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
-function load(){
-  try{ const r=localStorage.getItem(SKEY); if(r){ const o=JSON.parse(r);
-    if(o && Array.isArray(o.log) && o.log.length===STAGES.length) return o; } }catch(e){}
-  return null;
-}
+$('nbBtn').onclick=()=>{
+  const h=$('nb').classList.toggle('hide');
+  $('nbBtn').textContent = h ? '打開筆記' : '收起筆記';
+};
 
-/* ========== 畫面切換 ========== */
-const VIEWS=['v-start','v-pro','v-stage','v-fact','v-dead','v-cool','v-order','v-end'];
-function show(id){
-  VIEWS.forEach(v=>$(v).classList.toggle('hide', v!==id));
-  window.scrollTo(0,0);
-}
-
-/* ========== 進度列 ========== */
-function paintBar(el){
-  el.innerHTML = STAGES.map((_,k)=>
-    `<i class="${k<S.i?'on':(k===S.i?'cur':'')}"></i>`).join('');
-}
-
-/* ========== 洗牌（每次顯示重排，位置不能當線索） ========== */
-function shuffled(n){
-  const a=[...Array(n).keys()];
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-}
-
-/* ========== 序幕 ========== */
-function paintPro(){
-  $('proCard').innerHTML =
-    `<h2>${PROLOGUE.title}</h2>` + PROLOGUE.body.map(t=>`<p>${t}</p>`).join('') +
-    `<button class="primary block" id="proBtn">${PROLOGUE.cta}</button>`;
-  $('proBtn').onclick = ()=>{ S.pro=true; save(); gotoStage(); };
-  show('v-pro');
-}
-
-/* ========== 關卡 ========== */
-let unlocked=false;
-function gotoStage(){
-  if(S.i>=STAGES.length){ gotoOrder(); return; }
-  const st=STAGES[S.i];
-  unlocked=false; S.t0=Date.now();
-  paintBar($('bar'));
-  $('mLeft').textContent = `第 ${st.n} 步 ／ 共 ${STAGES.length} 步`;
-  $('mRight').textContent = `代號 ${S.dev}`;
-  $('sTag').textContent = `線索卡 ${st.codeCard}`;
-  $('sQ').textContent = st.q;
-  $('sCodeQ').textContent = st.codeQ;
-  $('sCodeH').textContent = st.codeHint;
-  $('sCode').value=''; $('sCodeErr').textContent='';
-  $('sLock').classList.remove('hide');
-  $('sOpts').classList.add('locked');
-  paintOpts();
-  show('v-stage');
-  save();
-}
-function paintOpts(){
-  const st=STAGES[S.i];
-  const order=shuffled(st.opts.length);
-  const box=$('sOpts'); box.innerHTML='';
-  order.forEach(idx=>{
-    const b=document.createElement('button');
-    b.className='opt'; b.textContent=st.opts[idx];
-    b.onclick=()=>pick(idx);
-    box.appendChild(b);
+/* ---------- 分頁與路由 ---------- */
+function setAct(i,advance){
+  if(advance && i>maxAct) maxAct=i;
+  act=i; reviewing = act<maxAct;
+  $('tabs').innerHTML = ACTS.map((n,k)=>
+    `<div class="a${k<maxAct?' done':''}${k===act?' cur':''}${k<=maxAct?' can':''}" data-k="${k}">${n}</div>`).join('');
+  $('tabs').querySelectorAll('.a').forEach(el=>{
+    const k=+el.dataset.k; if(k<=maxAct) el.onclick=()=>setAct(k);
   });
+  ACTS.forEach((_,k)=>$('act'+k).classList.toggle('hide',k!==i));
+  $('rev').classList.toggle('hide',!reviewing);
+  if(reviewing) $('revTxt').textContent=`回顧中：${ACTS[act]}。這一幕已經走過了。`;
+  render(i);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function tryCode(){
-  const st=STAGES[S.i];
-  if(norm($('sCode').value)===norm(st.code)){
-    unlocked=true;
-    $('sLock').classList.add('hide');
-    $('sOpts').classList.remove('locked');
-    $('sCodeErr').textContent='';
-  }else{
-    $('sCodeErr').textContent='不對。再看一次 '+st.codeCard+' 那張卡。';
-  }
-}
-function pick(idx){
-  if(!unlocked) return;
-  const st=STAGES[S.i];
-  S.log[S.i].try++;
-  S.log[S.i].ms += Date.now()-S.t0; S.t0=Date.now();
-  if(idx===st.ans){ S.miss=0; save(); paintFact(); }
-  else{
-    S.miss++;
-    save();
-    if(S.miss>=2){ S.miss=0; save(); paintCool(); }
-    else paintDead(idx);
-  }
-}
+$('revBack').onclick=()=>setAct(maxAct);
+function render(i){ [r0,r1,r2,r3,r4,()=>{}][i](); }
 
-/* ========== 答對 ========== */
-function paintFact(){
-  const st=STAGES[S.i];
-  paintBar($('bar2'));
-  $('fTag').textContent = `線索卡 ${st.useCard}`;
-  $('fBody').innerHTML = st.fact.map(t=>`<p>${t}</p>`).join('');
-  $('fNext').textContent = st.next;
-  $('fBtn').textContent = (S.i===STAGES.length-1) ? '進到最後一步' : '往下一步';
-  $('fBtn').onclick = ()=>{ S.i++; save(); gotoStage(); };
-  show('v-fact');
+/* ---------- 幕零：起因 ---------- */
+function drawWhy(){
+  $('whyArt').innerHTML=`
+<defs><linearGradient id="bgw" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#2B3A47"/><stop offset="1" stop-color="#1D2A33"/></linearGradient></defs>
+<rect width="1200" height="620" fill="url(#bgw)"/>
+<!-- 外國產糖地 -->
+<g><text x="140" y="110" fill="#9FB6C4" font-size="21" text-anchor="middle" font-family="sans-serif">外國的糖</text>
+ ${[0,1,2].map(i=>`<g transform="translate(${90+i*52},140)">
+  <path d="M0 0h44l8 44H-8z" fill="#D9BC7C" stroke="#8A7348" stroke-width="3"/></g>`).join('')}</g>
+<!-- 箭頭 -->
+<path d="M270 182H900" stroke="#D9772E" stroke-width="12" stroke-linecap="round"/>
+<path d="M900 182l-34-20v40z" fill="#D9772E"/>
+<g><rect x="430" y="132" width="340" height="68" rx="10" fill="#3C2E22" stroke="#D9772E" stroke-width="4"/>
+ <text x="600" y="178" fill="#F0C98A" font-size="34" text-anchor="middle" font-family="sans-serif">每年 3000 萬圓</text></g>
+<!-- 日本 -->
+<g><path d="M960 120 q60 20 76 70 q16 50 -10 92 q-30 48 -74 40 q-30 -8 -24 -58 q6 -56 10 -90 q4 -36 22 -54z"
+  fill="#6E5B46" stroke="#93806A" stroke-width="4"/>
+ <text x="1010" y="360" fill="#CBBCA6" font-size="23" text-anchor="middle" font-family="sans-serif">日本</text></g>
+<!-- 臺灣 -->
+<g><path d="M268 352 q50 14 62 86 q12 74 -18 130 q-26 48 -58 36 q-26 -12 -22 -72 q6 -82 14 -124 q6 -40 22 -56z"
+  fill="#5E7A4C" stroke="#8FA86E" stroke-width="5"/>
+ <text x="286" y="566" fill="#CFE0B6" font-size="23" text-anchor="middle" font-family="sans-serif">臺灣</text></g>
+<!-- 報告 -->
+<g><rect x="862" y="352" width="136" height="168" rx="6" fill="#E6DCC2" stroke="#8A7B60" stroke-width="5"/>
+ <g stroke="#9C9179" stroke-width="5" stroke-linecap="round">
+  <path d="M890 392h80M890 420h62M890 448h74M890 476h56"/></g>
+ <text x="930" y="556" fill="#CBBCA6" font-size="19" text-anchor="middle" font-family="sans-serif">一份報告</text></g>`;
+  const svg=$('whyArt');
+  WHY_SPOTS.forEach(sp=>addSpot(svg,sp,seen0,()=>{
+    $('cap0').classList.remove('empty');
+    $('cap0').querySelector('.t').textContent=sp.t;
+    $('cap0').querySelector('.c').textContent=sp.c;
+    t0();
+  }));
 }
+function addSpot(svg,sp,store,cb,lockCb){
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('class','spot'+(store[sp.id]?' got':(sp.lock&&!solved['c'+sp.lock]?' need':'')));
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('class','ring');c.setAttribute('cx',sp.x);c.setAttribute('cy',sp.y);c.setAttribute('r',sp.r);
+  const p=document.createElementNS(NS,'circle');
+  p.setAttribute('class','pin');p.setAttribute('cx',sp.x);p.setAttribute('cy',sp.y);p.setAttribute('r',6);
+  g.appendChild(c);g.appendChild(p);
+  g.onclick=()=>{ if(lockCb && lockCb()) return; store[sp.id]=true; g.setAttribute('class','spot got'); cb(); };
+  svg.appendChild(g);
+  return g;
+}
+function t0(){
+  const got=WHY_SPOTS.filter(s=>seen0[s.id]).length;
+  $('f0').textContent=`看過 ${got} ／ ${WHY_SPOTS.length} 個地方`;
+  const ok=got===WHY_SPOTS.length;
+  $('h0').textContent=ok?'':'三個都看過才走得下去';
+  $('n0').disabled=!ok;
+  if(ok) addNote('why');
+}
+function r0(){ drawWhy(); t0(); $('n0').classList.toggle('hide',maxAct>0); }
+$('n0').onclick=()=>setAct(1,true);
 
-/* ========== 死路：讀完史料、答一題才回得去 ========== */
-function paintDead(){
-  const st=STAGES[S.i];
-  $('dBody').innerHTML = `<p>${st.fact[0]}</p>`;
-  $('dQ').textContent = st.deadQ;
-  const order = shuffled(st.deadOpts.length);
-  const box=$('dOpts'); box.innerHTML=''; $('dErr').textContent='';
-  order.forEach(k=>{
-    const b=document.createElement('button');
-    b.className='opt';
-    b.textContent = st.deadOpts[k];
+/* ---------- 幕一：勘查 ---------- */
+const SITES=[
+ {k:'甲',n:'溪邊的平地',d:'緊鄰後勁溪，一年四季都有水。地勢平，旁邊就是蔗田。',ok:true},
+ {k:'乙',n:'往東三公里的高地',d:'地硬好蓋，但離溪三公里。要用水得自己挖井。',ok:false},
+ {k:'丙',n:'靠海的沙地',d:'離港口近，運糖方便。地下水是鹹的。',ok:false}
+];
+function drawMap(built){
+  $('mapArt').innerHTML=`
+<defs><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#6E7A4C"/><stop offset="1" stop-color="#53613A"/></linearGradient>
+ <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0" stop-color="#4E7A8C"/><stop offset="1" stop-color="#36606F"/></linearGradient></defs>
+<rect width="1200" height="620" fill="url(#gnd)"/>
+<rect x="880" width="320" height="620" fill="#3E5A66"/>
+<text x="1110" y="580" fill="#9FBFCB" font-size="22" font-family="sans-serif" text-anchor="middle">海</text>
+<g opacity=".85">
+${[[70,120],[250,90],[160,330],[330,420],[520,120],[640,330],[430,250],[700,90]].map(([x,y])=>
+ `<g><rect x="${x}" y="${y}" width="140" height="92" rx="6" fill="#7E8F4E" stroke="#5E6C3A" stroke-width="3"/>
+  ${[0,1,2,3,4].map(i=>`<path d="M${x+18+i*26} ${y+82} q6 -36 2 -62" stroke="#6B7A42" stroke-width="4" fill="none"/>`).join('')}</g>`).join('')}
+</g>
+<path d="M-20 170 C 180 210, 300 150, 440 230 S 700 330, 880 300" stroke="url(#riv)" stroke-width="46" fill="none" stroke-linecap="round"/>
+<text x="150" y="152" fill="#CDE4EC" font-size="21" font-family="sans-serif">後勁溪</text>
+<g transform="translate(1060,80)"><path d="M0 -34 L13 20 L0 8 L-13 20 Z" fill="#E7DCC6"/>
+ <text y="46" fill="#E7DCC6" font-size="19" text-anchor="middle" font-family="sans-serif">北</text></g>
+<g>${[['甲',382,262],['乙',700,188],['丙',812,470]].map(([k,x,y])=>
+ `<g><circle cx="${x}" cy="${y}" r="26" fill="#8A6A3C" stroke="#E6D4B6" stroke-width="5"/>
+  <text x="${x}" y="${y+8}" fill="#fff" font-size="22" text-anchor="middle" font-family="sans-serif">${k}</text></g>`).join('')}</g>
+${built?`<g><rect x="300" y="196" width="170" height="96" fill="#8C4A33" stroke="#2A1B12" stroke-width="5"/>
+ <rect x="340" y="120" width="34" height="86" fill="#9C5A3F" stroke="#2A1B12" stroke-width="4"/>
+ <g fill="#E8DCC6" opacity=".9"><circle cx="356" cy="104" r="15"/><circle cx="376" cy="84" r="19"/><circle cx="404" cy="70" r="22"/></g></g>`:''}`;
+}
+function paintSites(){
+  const box=$('sites'); box.innerHTML='';
+  SITES.forEach(s=>{
+    const b=document.createElement('button'); b.className='site';
+    b.innerHTML=`<div class="k">${s.k}</div><div><div>${s.n}</div><div class="d">${s.d}</div></div>`;
+    if(chosenSite===s.k) b.classList.add('pick');
+    if(maxAct>1){ b.disabled=true; box.appendChild(b); return; }
     b.onclick=()=>{
-      if(k===st.deadAns){ gotoStage(); }
-      else { $('dErr').textContent='答案就在上面那一段裡，再看一次。'; }
+      if(s.ok){ chosenSite=s.k; drawMap(true); paintSites(); addNote('site');
+        $('s1hint').classList.add('hide'); $('e1b').textContent='';
+        setTimeout(()=>setAct(2,true),1100);
+      } else { b.classList.add('bad');
+        $('e1b').textContent = s.k==='乙' ? '挖井撐不起每天要用的水量。' : '鹹水不能拿來製糖。'; }
     };
     box.appendChild(b);
   });
-  show('v-dead');
+  box.classList.remove('hide');
+  $('s1hint').classList.toggle('hide',maxAct>1);
 }
+function r1(){
+  drawMap(maxAct>1);
+  if(solved.cS03){ $('lk1').classList.add('hide'); paintSites(); }
+  else { $('lk1').classList.remove('hide'); $('sites').classList.add('hide'); $('s1hint').classList.add('hide'); }
+  $('e1b').textContent='';
+}
+$('b1').onclick=()=>{
+  if(norm($('c1').value)==='用水'){ solved.cS03=true; $('lk1').classList.add('hide'); paintSites(); }
+  else $('e1').textContent='不對。S03 那張卡上有「之便」兩個字，看它前面寫什麼。';
+};
+$('c1').addEventListener('keydown',e=>{if(e.key==='Enter')$('b1').click()});
 
-/* ========== 冷卻 ========== */
-let coolTimer=null;
-function paintCool(){
-  const st=STAGES[S.i];
-  let left=COOL_SEC;
-  $('cNum').textContent=left;
-  $('cBody').innerHTML = st.fact.map(t=>`<p>${t}</p>`).join('');
-  $('cBtn').disabled=true;
-  $('cBtn').onclick=()=>gotoStage();
-  show('v-cool');
-  clearInterval(coolTimer);
-  coolTimer=setInterval(()=>{
-    left--; $('cNum').textContent=Math.max(left,0);
-    if(left<=0){ clearInterval(coolTimer); $('cBtn').disabled=false; $('cNum').textContent='好了'; }
-  },1000);
+/* ---------- 幕二：落成 ---------- */
+function drawFac(){
+  $('facArt').innerHTML=`
+<defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#8FA7B8"/><stop offset="1" stop-color="#D5C7A6"/></linearGradient></defs>
+<rect width="1200" height="620" fill="url(#sky4)"/>
+<rect y="430" width="1200" height="190" fill="#7E6F4E"/>
+<g><rect x="150" y="286" width="520" height="190" fill="#9A5137" stroke="#3A2318" stroke-width="7"/>
+ <path d="M140 286 L410 206 L680 286 Z" fill="#7E4029" stroke="#3A2318" stroke-width="7"/>
+ <g fill="#C9B894">${[0,1,2,3].map(i=>`<rect x="${226+i*96}" y="340" width="56" height="78" rx="4"/>`).join('')}</g>
+ <rect x="252" y="100" width="62" height="200" fill="#A85C3E" stroke="#3A2318" stroke-width="6"/>
+ <rect x="242" y="86" width="82" height="22" fill="#7E4029"/>
+ <g fill="#E8DCC6" opacity=".92"><circle cx="268" cy="70" r="20"/><circle cx="294" cy="44" r="26"/><circle cx="330" cy="26" r="30"/></g>
+ <!-- 壓榨機 -->
+ <g><rect x="414" y="346" width="112" height="86" rx="5" fill="#4E4038" stroke="#2A1B12" stroke-width="5"/>
+  <circle cx="446" cy="388" r="21" fill="none" stroke="#9A8A72" stroke-width="7"/>
+  <circle cx="496" cy="388" r="21" fill="none" stroke="#9A8A72" stroke-width="7"/></g>
+ <!-- 告示 -->
+ <g><rect x="110" y="400" width="78" height="100" rx="4" fill="#E6DCC2" stroke="#3A2318" stroke-width="5"/>
+  <g stroke="#9C9179" stroke-width="4" stroke-linecap="round"><path d="M126 424h46M126 446h34M126 468h42"/></g></g></g>
+<g><path d="M80 500H1120" stroke="#5A4A33" stroke-width="12"/><path d="M80 534H1120" stroke="#5A4A33" stroke-width="12"/>
+ ${Array.from({length:17},(_,i)=>`<rect x="${86+i*62}" y="492" width="22" height="50" fill="#4A3B29"/>`).join('')}
+ <g><rect x="596" y="440" width="150" height="66" rx="5" fill="#53402C" stroke="#2A1B12" stroke-width="5"/>
+  <g fill="#9BA85E">${[0,1,2,3].map(i=>`<rect x="${608+i*34}" y="418" width="26" height="26" rx="3"/>`).join('')}</g></g></g>
+<g><rect x="876" y="402" width="58" height="26" rx="4" fill="#4A4038"/>
+ <path d="M905 250c16 0 26 14 26 30 0 28-10 40-10 68v54h-32v-54c0-28-10-40-10-68 0-16 10-30 26-30z" fill="#2E2A26" stroke="#1C1916" stroke-width="4"/>
+ <circle cx="905" cy="238" r="18" fill="#2E2A26" stroke="#1C1916" stroke-width="4"/>
+ <circle cx="905" cy="236" r="30" fill="none" stroke="#3A3530" stroke-width="4"/></g>
+<g fill="#5E6B3C">${[[1060,400],[1140,420]].map(([x,y])=>
+ `<g><rect x="${x-7}" y="${y}" width="14" height="48" fill="#4A3B29"/><circle cx="${x}" cy="${y-6}" r="38"/></g>`).join('')}</g>`;
+  const svg=$('facArt');
+  FAC_SPOTS.forEach(sp=>{
+    addSpot(svg,sp,seen2,()=>{
+      $('cap2').classList.remove('empty');
+      $('cap2').querySelector('.t').textContent=sp.t;
+      $('cap2').querySelector('.c').textContent=sp.c;
+      t2();
+    },()=>{
+      if(sp.lock && !solved.cS04){
+        $('lk2').classList.remove('hide');
+        $('cap2').classList.remove('empty');
+        $('cap2').querySelector('.t').textContent=sp.t;
+        $('cap2').querySelector('.c').textContent='看不出來那是什麼。去教室找 '+sp.lock+' 那張卡。';
+        return true;
+      }
+      return false;
+    });
+  });
 }
+function t2(){
+  const got=FAC_SPOTS.filter(s=>seen2[s.id]).length;
+  $('f2').textContent=`看過 ${got} ／ ${FAC_SPOTS.length} 個地方`;
+  const ok=got===FAC_SPOTS.length;
+  $('h2').textContent=ok?'':'全部看過才走得下去';
+  $('n2').disabled=!ok;
+  if(ok) addNote('open');
+}
+function r2(){ drawFac(); $('lk2').classList.add('hide'); t2(); $('n2').classList.toggle('hide',maxAct>2); }
+$('b2').onclick=()=>{
+  if(norm($('c2').value)==='鈴木'){
+    solved.cS04=true; seen2.kwan=true; $('lk2').classList.add('hide'); $('e2').textContent='';
+    drawFac();
+    $('cap2').classList.remove('empty');
+    $('cap2').querySelector('.t').textContent=FAC_SPOTS[4].t;
+    $('cap2').querySelector('.c').textContent=FAC_SPOTS[4].c;
+    t2();
+  } else $('e2').textContent='不對。再看一次 S04。';
+};
+$('c2').addEventListener('keydown',e=>{if(e.key==='Enter')$('b2').click()});
+$('n2').onclick=()=>setAct(3,true);
 
-/* ========== 重排 ========== */
-let slotData=[], poolOrder=[], selPool=null;
-function gotoOrder(){
-  if(!S.ord){ S.ord = shuffled(ORDER.length); save(); }
-  poolOrder = S.ord.slice();
-  slotData = (Array.isArray(S.slots) && S.slots.length===ORDER.length)
-    ? S.slots.slice() : new Array(ORDER.length).fill(null);
-  selPool = null;
-  paintOrder();
-  show('v-order');
+/* ---------- 幕三：劃地 ＋ 農民的選擇 ---------- */
+const PLOTS=[{n:'楠梓',ok:1},{n:'後勁',ok:1},{n:'土庫',ok:1},{n:'岡山',ok:0},{n:'旗山',ok:0}];
+function drawZone(){
+  $('zoneArt').innerHTML=`
+<rect width="1200" height="560" fill="#6E7A4C"/>
+<rect x="940" width="260" height="560" fill="#3E5A66"/>
+<path d="M-20 150 C 200 200, 340 140, 480 220 S 740 320, 940 290" stroke="#4E7A8C" stroke-width="40" fill="none" stroke-linecap="round"/>
+<g opacity=".9">
+${[['楠梓',120,330],['後勁',330,210],['土庫',520,370],['岡山',720,150],['旗山',880,420]].map(([n,x,y])=>
+ `<g><rect x="${x}" y="${y}" width="170" height="110" rx="8" fill="#7E8F4E" stroke="#4E5C32" stroke-width="4"/>
+  ${[0,1,2,3,4].map(i=>`<path d="M${x+22+i*31} ${y+98} q7 -42 2 -72" stroke="#6B7A42" stroke-width="5" fill="none"/>`).join('')}
+  <rect x="${x}" y="${y+78}" width="170" height="32" fill="#2E2A1C" opacity=".72"/>
+  <text x="${x+85}" y="${y+101}" fill="#EFE6CE" font-size="22" text-anchor="middle" font-family="sans-serif">${n}</text></g>`).join('')}
+</g>
+<g><rect x="328" y="56" width="180" height="96" fill="#8C4A33" stroke="#2A1B12" stroke-width="5"/>
+ <rect x="370" y="0" width="34" height="60" fill="#9C5A3F" stroke="#2A1B12" stroke-width="4"/>
+ <text x="418" y="178" fill="#F0E2C6" font-size="21" text-anchor="middle" font-family="sans-serif">橋頭糖廠</text></g>`;
 }
-function paintOrder(){
-  const sl=$('slots'); sl.innerHTML='';
-  ORDER.forEach((_,k)=>{
+function paintZone(){
+  const lock = maxAct>3 || farmPick!==null;
+  const zi=$('zin'); zi.innerHTML='';
+  inZone.forEach(n=>{
+    const b=document.createElement('button'); b.className='plot in'; b.textContent=n;
+    if(lock) b.disabled=true; else b.onclick=()=>{ inZone=inZone.filter(x=>x!==n); paintZone(); };
+    zi.appendChild(b);
+  });
+  const pl=$('plots'); pl.innerHTML='';
+  PLOTS.forEach(p=>{
+    if(inZone.includes(p.n)) return;
+    const b=document.createElement('button'); b.className='plot'; b.textContent=p.n;
+    if(lock) b.disabled=true; else b.onclick=()=>{ inZone.push(p.n); paintZone(); };
+    pl.appendChild(b);
+  });
+  $('zsub').classList.toggle('hide',lock);
+  $('b3b').classList.toggle('hide',lock);
+  $('b3b').disabled = inZone.length===0;
+}
+function paintFarm(){
+  const box=$('farmCols'); box.innerHTML='';
+  FARM.forEach(f=>{
+    const b=document.createElement('button'); b.className='col'+(farmPick===f.k?' pick':'');
+    b.innerHTML=`<h4>${f.n}</h4><ul>${f.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+    if(farmPick!==null) b.disabled=true;
+    else b.onclick=()=>{ farmPick=f.k; addNote('farm'); paintFarm(); showFarmOut(); paintZone(); };
+    box.appendChild(b);
+  });
+  $('e3c').textContent = farmPick===null ? '' : '兩邊都有人選。看看當時實際上發生什麼。';
+}
+function showFarmOut(){
+  const box=$('farmOut'); box.innerHTML=''; box.classList.remove('hide');
+  FARM_OUT.forEach((t,i)=>{
+    const p=document.createElement('p'); p.textContent=t; box.appendChild(p);
+    setTimeout(()=>p.classList.add('in'),260*i+150);
+  });
+  setTimeout(()=>$('n3').classList.remove('hide'),260*FARM_OUT.length+400);
+}
+function r3(){
+  drawZone();
+  if(solved.cS11){ $('lk3').classList.add('hide'); $('zwrap').classList.remove('hide'); paintZone(); }
+  else { $('lk3').classList.remove('hide'); $('zwrap').classList.add('hide'); }
+  if(inZone.length===3 && PLOTS.filter(p=>p.ok).every(p=>inZone.includes(p.n))){
+    $('farm').classList.remove('hide'); paintFarm();
+    if(farmPick!==null){ showFarmOut(); $('n3').classList.toggle('hide',maxAct>3); }
+  } else $('farm').classList.add('hide');
+  $('e3b').textContent='';
+}
+$('b3').onclick=()=>{
+  if(norm($('c3').value)==='12'){ solved.cS11=true; $('lk3').classList.add('hide');
+    $('zwrap').classList.remove('hide'); paintZone(); }
+  else $('e3').textContent='不對。S11 上有「蔗農約＿萬戶」。';
+};
+$('c3').addEventListener('keydown',e=>{if(e.key==='Enter')$('b3').click()});
+$('b3b').onclick=()=>{
+  const want=PLOTS.filter(p=>p.ok).map(p=>p.n);
+  const miss=want.filter(n=>!inZone.includes(n)), extra=inZone.filter(n=>!want.includes(n));
+  if(!miss.length && !extra.length){
+    $('e3b').innerHTML='<span class="good">三塊都對。</span>'; addNote('zone');
+    setTimeout(()=>{ $('farm').classList.remove('hide'); paintFarm();
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); },600);
+  }
+  else if(extra.length) $('e3b').textContent=`${extra[0]}不在 S11 寫的那幾個地方裡。點一下可以拿回來。`;
+  else $('e3b').textContent=`還少 ${miss.length} 塊。S11 上寫了三個地名。`;
+};
+$('n3').onclick=()=>setAct(4,true);
+
+/* ---------- 幕四：對時間 ---------- */
+function paintSlips(){
+  const done = !!solved.time;
+  const sl=$('tslots'); sl.innerHTML='';
+  [0,1,2].forEach(k=>{
     const row=document.createElement('div'); row.className='slot';
     const no=document.createElement('div'); no.className='no'; no.textContent=k+1;
-    const dz=document.createElement('div'); dz.className='drop'+(slotData[k]!==null?' full':'');
-    dz.textContent = slotData[k]!==null ? ORDER[slotData[k]] : '放這裡';
-    dz.onclick=()=>{
-      if(slotData[k]!==null){ slotData[k]=null; selPool=null; paintOrder(); return; }
-      if(selPool!==null){ slotData[k]=selPool; selPool=null; paintOrder(); }
+    const dz=document.createElement('div'); dz.className='dz'+(slotData[k]!==null?' full':'');
+    if(slotData[k]!==null){
+      const s=SLIPS[slotData[k]];
+      dz.innerHTML = done ? `<div>${s.t}<div class="whenrow"><span>${s.when}</span></div></div>` : s.t;
+    } else dz.textContent='放這裡';
+    if(!done) dz.onclick=()=>{
+      if(slotData[k]!==null){ slotData[k]=null; selSlip=null; paintSlips(); return; }
+      if(selSlip!==null){ slotData[k]=selSlip; selSlip=null; paintSlips(); }
     };
     row.appendChild(no); row.appendChild(dz); sl.appendChild(row);
   });
-  const po=$('pool'); po.innerHTML='';
-  poolOrder.forEach(idx=>{
-    if(slotData.includes(idx)) return;
-    const b=document.createElement('button');
-    b.className='opt pc'+(selPool===idx?' sel':'');
-    b.textContent=ORDER[idx];
-    b.onclick=()=>{ selPool = (selPool===idx?null:idx); paintOrder(); };
+  const po=$('tpool'); po.innerHTML='';
+  SLIPS.forEach((s,i)=>{
+    if(slotData.includes(i)) return;
+    const b=document.createElement('button'); b.className='plot slip'+(selSlip===i?' sel':''); b.textContent=s.t;
+    if(done) b.disabled=true; else b.onclick=()=>{ selSlip=(selSlip===i?null:i); paintSlips(); };
     po.appendChild(b);
   });
-  $('oBtn').disabled = slotData.includes(null);
-  S.slots = slotData.slice(); save();
+  $('b4').classList.toggle('hide',done);
+  $('b4').disabled = slotData.includes(null);
+  $('tpool').parentElement.classList.toggle('hide',done);
 }
-function checkOrder(){
-  S.ordTry++;
-  const ok = slotData.every((v,k)=>v===k);
-  if(ok){ S.done=true; save(); paintEnd(); }
-  else{
-    const n = slotData.filter((v,k)=>v===k).length;
-    $('oErr').textContent = `九格裡有 ${n} 格放對了。把放錯的點一下可以拿回來。`;
-    save();
+function r4(){ paintSlips(); $('reveal').classList.toggle('hide',!solved.time); $('n4').classList.toggle('hide',maxAct>4); }
+$('b4').onclick=()=>{
+  const ok = slotData.every((v,k)=>SLIPS[v].ord===k);
+  if(ok){ solved.time=true; addNote('time'); $('e4').innerHTML='<span class="good">順序對了。</span>';
+    paintSlips();
+    $('reveal').classList.remove('hide');
+    setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),200);
+  } else {
+    const n=slotData.filter((v,k)=>SLIPS[v].ord===k).length;
+    $('e4').textContent=`三格裡有 ${n} 格對了。筆記裡有兩個日期可以查。`;
   }
-}
+};
+$('n4').onclick=()=>setAct(5,true);
+$('again').onclick=()=>location.reload();
 
-/* ========== 結局與成果圖 ========== */
-function totalMs(){ return S.log.reduce((a,b)=>a+b.ms,0); }
-function fmt(ms){ const s=Math.round(ms/1000); return `${Math.floor(s/60)} 分 ${s%60} 秒`; }
-function paintEnd(){
-  $('eBody').innerHTML = EPILOGUE.map(t=>`<p>${t}</p>`).join('');
-  const once = S.log.filter(l=>l.try===1).length;
-  $('eStats').innerHTML =
-    `<div class="kv"><span>代號</span><b>${S.dev}</b></div>` +
-    `<div class="kv"><span>一次就答對的步數</span><b>${once} ／ ${STAGES.length}</b></div>` +
-    `<div class="kv"><span>總共按了幾次</span><b>${S.log.reduce((a,b)=>a+b.try,0)} 次</b></div>` +
-    `<div class="kv"><span>最後重排試了幾次</span><b>${S.ordTry} 次</b></div>` +
-    `<div class="kv"><span>花的時間</span><b>${fmt(totalMs())}</b></div>`;
-  $('eDl').classList.add('hide');
-  $('eBtn').classList.remove('hide');
-  $('eBtn').onclick=makeImage;
-  show('v-end');
-}
-function makeImage(){
-  const W=1000,H=1414,c=document.createElement('canvas');
-  c.width=W;c.height=H;const g=c.getContext('2d');
-  g.fillStyle='#F4EFE4';g.fillRect(0,0,W,H);
-  g.fillStyle='#FFFDF7';g.fillRect(40,40,W-80,H-80);
-  g.strokeStyle='#DCD2BE';g.lineWidth=2;g.strokeRect(40,40,W-80,H-80);
-  const F=(s,w)=>`${w||400} ${s}px "Noto Sans TC","PingFang TC",sans-serif`;
-  g.fillStyle='#2C2419'; g.font=F(44,700);
-  g.fillText('這支冰是怎麼來的', 80, 130);
-  g.fillStyle='#7A6A55'; g.font=F(22);
-  g.fillText('橋頭糖廠 ｜ 往回追八步', 80, 172);
-  g.fillStyle='#2E6FD9'; g.fillRect(80,200,W-160,3);
-  let y=260;
-  const line=(k,v)=>{
-    g.fillStyle='#7A6A55'; g.font=F(24); g.fillText(k,80,y);
-    g.fillStyle='#2C2419'; g.font=F(28,700); g.fillText(v,W-80-g.measureText(v).width,y);
-    g.strokeStyle='#EFE8D9'; g.lineWidth=1;
-    g.beginPath(); g.moveTo(80,y+16); g.lineTo(W-80,y+16); g.stroke();
-    y+=62;
-  };
-  line('代號', S.dev);
-  line('一次就答對', `${S.log.filter(l=>l.try===1).length} ／ ${STAGES.length} 步`);
-  line('總共按了', `${S.log.reduce((a,b)=>a+b.try,0)} 次`);
-  line('最後重排', `${S.ordTry} 次`);
-  line('花的時間', fmt(totalMs()));
-  y+=18;
-  g.fillStyle='#2C2419'; g.font=F(28,700); g.fillText('每一步按了幾次',80,y); y+=46;
-  STAGES.forEach((st,k)=>{
-    g.fillStyle='#7A6A55'; g.font=F(22);
-    g.fillText(`第 ${st.n} 步 ${st.codeCard}`,80,y);
-    const v=`${S.log[k].try} 次`;
-    g.fillStyle = S.log[k].try===1 ? '#2E7D5B' : '#9A6A1E';
-    g.font=F(22,700); g.fillText(v, W-80-g.measureText(v).width, y);
-    y+=40;
-  });
-  y+=20;
-  g.fillStyle='#2C2419'; g.font=F(28,700); g.fillText('正序',80,y); y+=44;
-  g.font=F(20); g.fillStyle='#2C2419';
-  ORDER.forEach((t,k)=>{
-    const s = `${k+1}. ${t}`;
-    const max = W-160; let cur='';
-    for(const ch of s){
-      if(g.measureText(cur+ch).width>max){ g.fillText(cur,80,y); y+=30; cur=ch; }
-      else cur+=ch;
-    }
-    g.fillText(cur,80,y); y+=36;
-  });
-  // 兩段式：產生時 toBlob 是非同步的，會切斷使用者手勢，iPad Safari 會擋掉自動下載。
-  // 所以產生完只是把連結備好，由學生再按一次，用新的手勢存檔。
-  c.toBlob(blob=>{
-    const a=$('eDl');
-    if(a.dataset.url) URL.revokeObjectURL(a.dataset.url);
-    const url=URL.createObjectURL(blob);
-    a.dataset.url=url;
-    a.href=url;
-    a.download=`糖史回推_${S.dev}.png`;
-    a.classList.remove('hide');
-    $('eBtn').classList.add('hide');
-    $('eTip').textContent='按「存成圖片」就會存到這台裝置，不會跳出預覽。';
-  }, 'image/png');
-}
-
-/* ========== 啟動與還原 ========== */
-function route(){
-  if(!S.gate){ show('v-start'); return; }
-  if(S.done){ paintEnd(); return; }
-  if(!S.pro){ paintPro(); return; }
-  if(S.i>=STAGES.length){ gotoOrder(); return; }
-  gotoStage();
-}
-function boot(){
-  S = load() || fresh();
-  $('foot').textContent = `這支冰是怎麼來的 ${VERSION}　線索卡 S01–S12`;
-  $('gateBtn').onclick=()=>{
-    if(norm($('gate').value)===norm(GATE_CODE)){ S.gate=true; save(); route(); }
-    else $('gateErr').textContent='再問一次老師。';
-  };
-  $('gate').addEventListener('keydown',e=>{ if(e.key==='Enter') $('gateBtn').click(); });
-  $('sCodeBtn').onclick=tryCode;
-  $('sCode').addEventListener('keydown',e=>{ if(e.key==='Enter') tryCode(); });
-  $('oBtn').onclick=checkOrder;
-  $('tBtn').onclick=()=>{
-    const p=prompt('老師密碼');
-    if(p===null) return;
-    if(norm(p)!==norm(TEACHER_PW)){ alert('密碼不對'); return; }
-    if(confirm('清除這台裝置上的進度？')){ localStorage.removeItem(SKEY); S=fresh(); route(); }
-  };
-  route();
-}
-document.addEventListener('DOMContentLoaded',boot);
+$('foot').textContent='時期二 v3 ｜ 三張線索卡 ｜ 六幕，走過的可以回去看';
+paintNB();
+setAct(0);
 </script>
 </body>
 </html>
